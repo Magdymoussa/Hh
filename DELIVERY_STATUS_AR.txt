@@ -1,0 +1,7 @@
+حالة التسليم — حزمة جاهزة لإعداد بناء GitHub Actions
+
+أضيف ملف .github/workflows/build-windows.yml لتجميع المشروع على Windows runner بإعداد Release|x64، ثم تجهيز حزمة محمولة تتضمن AmirSat.exe وFFmpeg وFFprobe ورفع الناتج كـ Artifact.
+
+تم تحديث tools/prepare-ffmpeg.ps1 ليحمّل أرشيف FFmpeg Essentials الحالي ويتحقق من SHA-256 باستخدام ملف checksum الرسمي المطابق للأرشيف، بدل قيمة ثابتة مع رابط تنزيل متغير.
+
+هذه حزمة مصدر وإعداد بناء وليست EXE نهائيًا. لم يتم تشغيل workflow من داخل هذا التسليم؛ يجب رفع الملفات إلى GitHub وتشغيل Actions. وبعد نجاح البناء يجب اختبار التطبيق على جهاز Windows 10 الفعلي قبل استخدامه للبث.
